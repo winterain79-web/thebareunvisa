@@ -8,13 +8,13 @@ function type(){return f.querySelector('input[name=type]:checked')}
 function shown(id){var q=Q[id];return id==='nat'||!q.if||q.if(A)}
 
 /* 한 화면에 질문을 세 개까지만 보여 줍니다. BR에 있는 질문은 답에 따라 다음 질문이 달라져 화면을 끊습니다 */
-var BR='wk e9k wetc fkid ivt sk sv st shost pk awho bk bko dk gk jk'.split(' '),PER=3;
+var BR='wk e9k wetc fkid ivt sk sv st shost pk awho bk bko dk gk jk xk'.split(' '),PER=3;
 function chunks(n){
   var out=[],c=[];FLOW[type().value][n-2].forEach(function(id){if(!shown(id))return;c.push(id);if(c.length===PER||BR.indexOf(id)>=0){out.push(c);c=[]}});
   if(c.length)out.push(c);return out;
 }
 /* 결과 위에 보여 줄 답과 앞에 붙일 말 */
-var TAGS={work:{wk:'',wjob:''},'F-6':{mar:'혼인신고: ',floc:'배우자: '},invest:{ivt:'',amt:'',iloc:'지금: '},stay:{sk:'',sv:'',st:''},'F-5':{pk:'',pyr:'거주 '},adopt:{awho:'',aage:'아이 ',awhere:'아이: '},birth:{bk:'',bko:'한국 국적 부모: '},divorce:{dk:''},family:{gk:''},appeal:{jk:'',jd:'안 날부터 '},etc:{xk:''}};
+var TAGS={work:{wk:'',wjob:''},'F-6':{mar:'혼인신고: ',floc:'배우자: '},invest:{ivt:'',amt:'',iloc:'지금: '},stay:{sk:'',sv:'',st:''},'F-5':{pk:'',pyr:'거주 '},adopt:{awho:'',aage:'아이 ',awhere:'아이: '},birth:{bk:'',bko:'한국 국적 부모: '},divorce:{dk:''},family:{gk:''},appeal:{jk:'',jd:'안 날부터 '},etc:{xk:'',xv:'',xg:'',xm:''}};
 
 /* 질문 그리기 */
 function qHtml(id){
