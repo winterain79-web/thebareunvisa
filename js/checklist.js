@@ -14,7 +14,7 @@ function chunks(n){
   if(c.length)out.push(c);return out;
 }
 /* 결과 위에 보여 줄 답과 앞에 붙일 말 */
-var TAGS={work:{wk:'',wjob:''},'F-6':{mar:'혼인신고: ',floc:'배우자: '},invest:{ivt:'',amt:'',iloc:'지금: '},stay:{sk:'',sv:'',st:''},'F-5':{pk:'',pyr:'거주 '},adopt:{awho:'',aage:'아이 ',awhere:'아이: '},birth:{bk:'',bko:'한국 국적 부모: '},divorce:{dk:''},family:{gk:''},appeal:{jk:'',jd:'안 날부터 '},etc:{xk:'',xv:'',xg:'',xm:''}};
+var TAGS={work:{wk:'',wjob:''},'F-6':{mar:'혼인신고: ',floc:'배우자: '},invest:{ivt:'',amt:'',iloc:'지금: '},stay:{sk:'',sv:'',st:''},'F-5':{pk:'',pyr:'거주 '},adopt:{awho:'',aage:'아이 ',awhere:'아이: '},birth:{bk:'',bko:'한국 국적 부모: '},divorce:{dk:''},family:{gk:''},appeal:{jk:'',jd:'안 날부터 '},etc:{xk:'',xv:'',xg:'',xp:'',xm:''}};
 
 /* 질문 그리기 */
 function qHtml(id){
