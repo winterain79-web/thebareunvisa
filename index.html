@@ -247,6 +247,13 @@
 b.addEventListener('click',function(e){e.stopPropagation();set(!r.classList.contains('qk-on'))});
 document.addEventListener('click',function(e){if(!e.target.closest('.soc,.dock')||e.target.closest('.dock .top'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('qk-on')){set(false);b.focus()}})})()</script>
+<script>/* 양쪽 바가 스크롤을 살짝 늦게 따라오는 움직임: MAX=최대로 밀리는 거리(px), EASE=돌아오는 시간(ms, 클수록 느긋함) */
+(function(){var MAX=90,EASE=260,wide=matchMedia('(min-width:1300px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+var y=scrollY,off=0,last=0,run=false,bars=null;
+function put(){bars=bars||document.querySelectorAll('.soc,.dock');bars.forEach(function(e){e.style.translate=off?'0 '+off.toFixed(1)+'px':''})}
+function step(t){var dt=Math.min(t-last,50);last=t;off*=Math.exp(-dt/EASE);if(Math.abs(off)<.3){off=0;run=false}put();if(run)requestAnimationFrame(step)}
+addEventListener('scroll',function(){var n=scrollY,d=n-y;y=n;if(!wide.matches||calm.matches){if(off){off=0;put()}return}
+off-=d*(1-Math.abs(off)/MAX*(d*off<0?1:0));off=Math.max(-MAX,Math.min(MAX,off));if(!run&&off){run=true;last=performance.now();requestAnimationFrame(step)}},{passive:true})})()</script>
 <!--/social-->
 <footer class="ft3"><div class="wrap">
   <div class="row">
