@@ -917,12 +917,13 @@ main h2{font-family:var(--serif);letter-spacing:-.02em}
 .soc .si{display:grid;place-items:center;width:24px;height:24px;color:var(--gold-2);transition:color .2s}
 .soc .si svg{width:19px;height:19px}
 .soc .yt svg{width:23px;height:23px}.soc .wp svg{width:24px;height:24px}.soc .nv svg{width:16px;height:16px}
+.soc .yt{color:#f2453d}.soc .ts{color:#f47b45}.soc .nv{color:#2ec46d}
 .soc .si b{display:none}
 .soc a:hover{color:#fff}.soc a:hover .si{color:#fff}
 .soc a:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
 @media (max-width:350px){.soc a{font-size:10px}}
 @media (min-width:1300px){
-.soc{position:fixed;left:0;top:calc(50% + 40px);transform:translateY(-50%);z-index:30;padding:0;border:1px solid rgba(196,162,106,.45);border-left:0;box-shadow:0 12px 32px rgba(11,16,40,.22)}
+.soc{position:fixed;left:0;top:max(50% + 40px,356px);transform:translateY(-50%);z-index:30;padding:0;border:1px solid rgba(196,162,106,.45);border-left:0;border-radius:0 22px 22px 0;overflow:hidden;box-shadow:0 12px 32px rgba(11,16,40,.22)}
 .soc ul{flex-direction:column}
 .soc li+li{border-top:1px solid rgba(216,191,143,.16)}
 .soc a{width:48px;height:50px;padding:0;justify-content:center}
@@ -936,5 +937,16 @@ main h2{font-family:var(--serif);letter-spacing:-.02em}
 .soc .st{position:static;width:auto;height:auto;clip-path:none}
 .soc .si b{display:none}
 }
+/* 오른쪽 상담 바: 왼쪽 바와 한 벌 */
+.dock{top:max(50% + 40px,392px);transform:translateY(-50%);gap:0;padding:8px 0 0;background:var(--navy-2);border:1px solid rgba(196,162,106,.45);border-radius:22px;overflow:hidden;box-shadow:0 12px 32px rgba(11,16,40,.22)}
+.dock a,.dock a.k,.dock a.a{gap:6px;padding:8px 4px;border-radius:0;background:none;box-shadow:none;color:rgba(255,255,255,.82);font-size:11.5px;font-weight:500;line-height:1.3;transition:color .2s}
+.dock a svg{box-sizing:border-box;width:40px;height:40px;padding:10px;border:1px solid rgba(216,191,143,.4);border-radius:50%;color:var(--gold-2);transition:background .2s,color .2s,border-color .2s}
+.dock a.k svg{background:var(--kakao);border-color:var(--kakao);color:var(--kakao-ink)}
+.dock a.a svg{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.dock a:hover{background:none;color:#fff}
+.dock a:not(.k):not(.top):hover svg{background:var(--gold-2);border-color:var(--gold-2);color:var(--navy)}
+.dock a.top{margin-top:6px;padding:11px 4px 12px;border-top:1px solid rgba(216,191,143,.22);background:none;color:var(--gold-2);font-family:var(--latin);font-style:italic;font-size:16px;line-height:1}
+.dock a.top:hover{background:var(--gold);color:var(--navy)}
+.dock a:focus-visible{outline:2px solid var(--gold-2);outline-offset:-3px}
 @media print{.soc{display:none}}
 /*social-end*/
