@@ -1,0 +1,16 @@
+/* 국가별 Q&A: 자세한 설명과 관련 글·영상 링크 */
+.qa-more{margin-top:16px;padding-top:14px;border-top:1px dashed #d9cdb6}
+.qa-more h3{margin:18px 0 6px;font-size:15px;font-weight:700;line-height:1.5;color:#121a3a;padding-left:10px;border-left:3px solid #c4a26a}
+.qa-more h3:first-child{margin-top:0}
+.qa-more ul{margin-top:0}
+.qa-links{margin-top:18px;padding:14px 16px;background:#f7f4ed;border-radius:10px}
+.qa-links p{margin:0;font-size:13.5px;font-weight:700;color:#121a3a}
+.qa-links ul{list-style:none;padding:0;margin:8px 0 0!important}
+.qa-links li+li{margin-top:0;border-top:1px solid #e7dfcf}
+.qa-links a{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:14.5px;line-height:1.55;color:#121a3a;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+.qa-links a:hover,.qa-links a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.qa-links a span{flex:none;width:76px;text-align:center;border-radius:5px;padding:2px 0;font-size:12px;font-weight:700;color:#fff}
+.qa-links a.yt span{background:#c4161c}
+.qa-links a.wp span{background:#1a6e93}
+.qa-links a.ts span{background:#b8480f}
+@media (max-width:480px){.qa-links{padding:12px}.qa-links a{gap:8px;font-size:14px}.qa-links a span{width:68px;font-size:11.5px}}
