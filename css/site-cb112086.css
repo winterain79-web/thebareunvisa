@@ -991,3 +991,12 @@ main h2{font-family:var(--serif);letter-spacing:-.02em}
 @media (min-width:861px) and (max-width:1060px){.clist{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{.soc,.dock,.qk-btn{display:none!important}}
 /*social-end*/
+/* 2026-12-27 로고 비율 유지, 휴대폰 화면 넘침 방지 */
+.hd3 .logo3{flex:none}
+.hd3 .logo3 img{width:auto;max-width:none;aspect-ratio:900/169}
+@media (min-width:901px){.hd3 .logo3 img{height:36px}.hd3 .hbar{gap:20px}.gnb3 li>a{padding-left:10px;padding-right:10px}.gnb3 li>a:not(.btn)::after{left:10px;right:10px}}
+@media (min-width:901px) and (max-width:1000px){.hd3 .logo3 img{height:28px}.hd3 .hbar{gap:10px}.gnb3 ul{gap:0}.gnb3 li>a{padding-left:7px;padding-right:7px;font-size:14px}.gnb3 li>a:not(.btn)::after{left:7px;right:7px}}
+@media (max-width:900px){.doc-wrap{grid-template-columns:minmax(0,1fr)}.doc-wrap>*{min-width:0}}
+@media (max-width:860px){.clist{grid-template-columns:repeat(2,minmax(0,1fr))}.clist li{min-width:0}}
+@media (max-width:600px){.ptable{table-layout:fixed;width:100%}.ptable th,.ptable td{padding:8px 6px;font-size:13px;overflow-wrap:anywhere;word-break:break-all}}
+@media (max-width:360px){.flow{grid-template-columns:minmax(0,1fr)}.pager{flex-wrap:wrap}}
