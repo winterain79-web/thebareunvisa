@@ -181,7 +181,8 @@ var m=q.get('memo'),ck=null;if(q.get('from')==='check')try{ck=JSON.parse(session
 /* 자가진단의 이력·건강 답: 따로 보여 주고, 동의에 체크했을 때만 보냅니다 */
 if(ck&&ck.priv){document.getElementById('privbox').hidden=false;document.getElementById('privtxt').textContent=ck.priv;
  f.sitePriv=function(){return ['','■ 자가진단에서 고른 이력·건강 답',document.getElementById('privok').checked?ck.priv:'고객이 보내기에 동의하지 않음(상담 때 확인)']}}
-if(q.get('from')==='check')document.getElementById('prefill').style.display='flex';
+if(q.get('from')==='check'){document.getElementById('prefill').style.display='flex';f.scrollIntoView({block:'start',behavior:'instant'})}
+f.addEventListener('input',function(e){var n=e.target.closest('.need');if(n)n.classList.remove('invalid')});
 if(q.get('demo')==='err'){f.querySelectorAll('.need').forEach(function(x){if(x.dataset.k!=='type'||!f.querySelector('input[name=type]:checked'))x.classList.add('invalid')});f.classList.add('has-err')}
 f.addEventListener('submit',function(e){e.preventDefault();var bad=0;
  function chk(k,ok){var el=f.querySelector('.need[data-k='+k+']');el.classList.toggle('invalid',!ok);if(!ok)bad++}

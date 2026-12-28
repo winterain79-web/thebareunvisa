@@ -1338,3 +1338,14 @@ main h2{font-family:var(--serif);letter-spacing:-.02em}
 @media (max-width:860px){.clist{grid-template-columns:repeat(2,minmax(0,1fr))}.clist li{min-width:0}}
 @media (max-width:600px){.ptable{table-layout:fixed;width:100%}.ptable th,.ptable td{padding:8px 6px;font-size:13px;overflow-wrap:anywhere;word-break:break-all}}
 @media (max-width:360px){.flow{grid-template-columns:minmax(0,1fr)}.pager{flex-wrap:wrap}}
+
+/* 2026-12-28 휴대폰 점검: 흰 칸 위 글자색, 긴 메뉴 스크롤, 아이폰 입력 확대 방지, 이동 위치 */
+.sub-hero .qa-filter input,.sub-hero .qa-topics strong{color:var(--ink)}
+.posts,#pform{scroll-margin-top:90px}
+@media (max-width:900px){
+.hd3.open .gnb3{max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+input:not([type=radio]):not([type=checkbox]),select,textarea{font-size:16px!important}
+}
+@media (max-width:600px){.sub-hero .btn{white-space:normal;height:auto;min-height:48px;padding-top:8px;padding-bottom:8px;line-height:1.35}}
+.tasks li{overflow-wrap:anywhere}
+.sub-hero .btn[href^="tel:"]{white-space:nowrap}

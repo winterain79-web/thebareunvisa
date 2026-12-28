@@ -61,7 +61,7 @@ function move(d){/* 이전·다음 버튼 */
   if(cur>1){var L=chunks(cur).length;if(sub+d>=0&&sub+d<L){sub+=d;go(cur);return}}
   var n=cur+d;sub=d<0?99:0;go(n);
 }
-function go(n){
+function go(n,back){
   if(n<1||n>4)return;
   cur=n;
   f.querySelectorAll('.ck-step').forEach(function(s){s.classList.toggle('on',+s.dataset.step===n)});
@@ -71,6 +71,8 @@ function go(n){
   $('next').textContent=n===3&&sub===chunks(3).length-1?'결과 보기':'다음';
   $('empNote').hidden=!(n===2&&sub===0&&type().value==='work');
   if(n===4)render();
+  /* 휴대폰의 뒤로 가기로 앞 질문에 돌아가도록 화면마다 기록을 남깁니다 */
+  if(!back)history.pushState({n:n,sub:sub,type:type().value,A:A},'');
   if(n>1){var h=f.querySelector('.ck-step.on h2');h.tabIndex=-1;h.focus({preventScroll:true})}
   window.scrollTo({top:document.querySelector('.ck-wrap').offsetTop-140,behavior:'smooth'});
 }
@@ -154,9 +156,19 @@ f.addEventListener('click',function(e){
   if(t){show(t.dataset.t);if(t.classList.contains('nx'))document.querySelector('.res-tabs').scrollIntoView({behavior:'smooth',block:'center'})}
   if(e.target.id==='clear'){$('docs').querySelectorAll('input:checked').forEach(function(x){x.checked=false});$('docs').onchange()}
   if(e.target.id==='print')print()});
+function filled(n){/* n단계까지의 질문에 모두 답했는지 */
+  for(var p=2;p<n;p++)if(FLOW[type().value][p-2].some(function(id){var v=A[id];return shown(id)&&(Q[id]||{}).k!=='num'&&(v==null||v===''||(Array.isArray(v)&&!v.length))}))return false;
+  return true;
+}
+function back(s){sub=s&&filled(s.n)?s.sub:0;go(s&&filled(s.n)?s.n:1,true)}
+addEventListener('popstate',function(e){back(e.state)});
 var opened=[];
 addEventListener('beforeprint',function(){opened=[].filter.call(f.querySelectorAll('#result details'),function(d){return !d.open});opened.forEach(function(d){d.open=true})});
 addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false})});
 var p=new URLSearchParams(location.search).get('type');
 if(p){var e=f.querySelector('input[name=type][value="'+CSS.escape(p)+'"]');if(e)e.checked=true}
+/* 상담 신청서 등에서 돌아왔을 때 고른 답을 되살립니다 */
+history.scrollRestoration='manual';
+var S=history.state;
+if(S&&S.type&&S.n>1){f.querySelector('input[name=type][value="'+CSS.escape(S.type)+'"]').checked=true;A=S.A||{};back(S)}
 })();
