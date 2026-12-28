@@ -24,7 +24,7 @@ window.siteText=function(f,kind){
     else if(el.tagName==='TEXTAREA')msg=v;
     else rows.push(label(f,el)+': '+(v&&v!=='선택'?v:'선택 안 함'));
   });
-  return {main:main,text:['['+kind+']'].concat(rows,'','■ 고객이 적은 내용',msg||'적지 않음').join('\n')};
+  return {main:main,text:['['+kind+']'].concat(rows,'','■ 고객이 적은 내용',msg||'적지 않음',f.sitePriv?f.sitePriv():[]).join('\n')};
 };
 window.siteSend=function(f,kind){
   var G=S.googleForm;
