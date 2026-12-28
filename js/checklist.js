@@ -137,7 +137,7 @@ function handoff(t,a,r){
       .concat(r.checks.filter(function(c){return c[0]!=='ok'&&same(R.checks,c)}).map(function(c){return '['+LV[c[0]][0]+'] '+text(c[1])}));
   }catch(e){}
   try{
-    sessionStorage.setItem('bareun-consult',JSON.stringify({type:t.value,label:t.dataset.label,rows:rows,notes:notes}));
+    sessionStorage.setItem('bareun-consult',['[서류 자가진단에서 고른 답] '+t.dataset.label].concat(rows.map(function(x){return '- '+x[0].replace(/[:?]$/,'')+': '+x[1]}),notes.length?['','[자가진단 결과에서 확인할 점]']:[],notes.map(function(x){return '- '+x})).join('\n')+'\n\n');
     $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'');
   }catch(e){}
 }
