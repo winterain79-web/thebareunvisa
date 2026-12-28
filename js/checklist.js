@@ -110,7 +110,36 @@ function render(){
   $('more').innerHTML='<a href="'+r.link[0]+'">'+r.link[1]+' ›</a>'+(a.nat&&r.link[0].indexOf('qa-')<0&&natQ(a.nat)!=='countries.html'?'<a href="'+natQ(a.nat)+'">'+a.nat+' 질문과 답 ›</a>':'');
   var memo='[서류 자가진단 결과] '+tags.join(' / ')+r.calc.map(function(c){return ' / '+c.t+' '+c.big}).join('');
   $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'')+'&memo='+encodeURIComponent(memo);
+  handoff(t,a,r);
   show('t1');
+}
+/* 상담 신청서로 넘길 답. 벌금·체납·불허 이력과 건강에 관한 답은 보내지 않습니다.
+   결과의 '확인할 점'도 그 답을 뺀 상태에서 똑같이 나오는 것만 보냅니다 */
+var HIDE={wbad:1,kminus:1,fbad:1,sbad:1,pbad:1,xb:1,xg:1,xw:1,xh:1},HIDEV={fkid:['p20','p'],jw:['crime'],jf:['ill'],xk:['g1']},HIDEN={fkid:'no',jw:'un',xk:'un'};
+function text(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()}
+function handoff(t,a,r){
+  var b=Object.assign({},a),rows=[];
+  Object.keys(a).forEach(function(id){
+    var q=Q[id]||{},v=a[id],hv=HIDEV[id]||[];
+    if(HIDE[id]){b[id]=q.k==='multi'?['none']:undefined;return}
+    if(Array.isArray(v)){v=v.filter(function(x){return hv.indexOf(x)<0});b[id]=v.length?v:['none'];if(!v.length)return}
+    else if(hv.indexOf(v)>=0){b[id]=HIDEN[id];return}
+    if(v==null||v==='')return;
+    if(id==='nat'){rows.push(['국적',v]);return}
+    var s=q.k==='num'?v+q.u:q.o.filter(function(o){return Array.isArray(v)?v.indexOf(o[0])>=0:o[0]===v}).map(function(o){return text(o[1])+(o[2]?' ('+text(o[2])+')':'')}).join(', ');
+    if(q.k==='select')s=text(q.o[A[id+'_i']||0][1]);
+    rows.push([text(q.t),s]);
+  });
+  var notes=[];
+  try{
+    var R=RES[t.value](b),same=function(L,x){return L.some(function(y){return y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2]})};
+    notes=r.calc.filter(function(c){return R.calc.some(function(d){return d.t===c.t&&d.big===c.big})}).map(function(c){return text(c.t+': '+c.big+(c.of?' ('+c.of+')':''))})
+      .concat(r.checks.filter(function(c){return c[0]!=='ok'&&same(R.checks,c)}).map(function(c){return '['+LV[c[0]][0]+'] '+text(c[1])}));
+  }catch(e){}
+  try{
+    sessionStorage.setItem('bareun-consult',JSON.stringify({type:t.value,label:t.dataset.label,rows:rows,notes:notes}));
+    $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'');
+  }catch(e){}
 }
 function show(id){f.querySelectorAll('.res-tabs button').forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   f.querySelectorAll('.res-pane').forEach(function(p){p.classList.toggle('on',p.id===id)})}

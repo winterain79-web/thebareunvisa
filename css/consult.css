@@ -1,0 +1,16 @@
+/* 상담 신청서(consult.html, index.html)에만 쓰는 스타일 */
+.form [hidden]{display:none!important}
+.form span.l{display:block;font-size:15px;font-weight:700;margin-bottom:10px}
+.form .opt-t{font-weight:500;font-size:13px;color:var(--muted);margin-left:4px}
+.chips.sm span{height:38px;padding:0 13px;font-size:14px}
+.more-q{display:grid;gap:18px;margin:18px 0;padding:18px;border-radius:12px;background:var(--brand-50)}
+.form .msg-tip{font-size:13.5px;line-height:1.6;color:var(--muted);margin-bottom:8px}
+.form #pmsg{height:180px}
+.natbox{margin-top:8px}
+.ckbox{border:1px solid var(--line-2);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.ckbox summary{cursor:pointer;font-size:15px;font-weight:700}
+.ckbox dl{margin:12px 0;font-size:14px;line-height:1.55}
+.ckbox dl div{padding:8px 0;border-top:1px solid var(--line-2)}
+.ckbox dt{color:var(--muted)}
+.ckbox dd{margin:0;font-weight:600}
+.ckbox .agree{margin:12px 0 0}
