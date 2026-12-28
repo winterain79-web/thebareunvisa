@@ -94,6 +94,9 @@
       </fieldset>
       <div class="need" data-k="agree"><p style="font-size:13px;color:var(--muted);margin-bottom:6px">상담 답변을 위해 이름, 연락처와 신청서에 고르거나 적은 내용을 수집하며, 보관 기간은 상담 종료 후 1년입니다. 삭제를 요청하시면 바로 파기합니다.</p>
       <label class="agree" style="margin-bottom:4px"><input type="checkbox" id="pagree"> 개인정보 수집·이용에 동의합니다 <b style="color:var(--accent)">*</b> <a href="privacy.html" target="_blank">개인정보처리방침</a></label><p class="err" style="margin-bottom:14px">동의해 주셔야 신청할 수 있습니다</p></div>
+      <div id="privbox" hidden style="margin:14px 0;font-size:13px;color:var(--muted)"><details><summary style="cursor:pointer">자가진단에서 고른 이력·건강 답 보기</summary><p id="privtxt" style="white-space:pre-line;margin:8px 0"></p></details>
+        <label class="agree" style="margin:6px 0 4px;color:var(--ink)"><input type="checkbox" id="privok"> 위 답도 함께 보내며, 민감정보 수집·이용에 동의합니다 (선택)</label>
+        <p>상담 답변에만 쓰고 비밀을 지키며, 상담 종료 후 1년 뒤 파기합니다. 동의하지 않으셔도 상담을 신청하실 수 있습니다.</p></div>
       <button class="btn btn-accent submit" style="margin-top:12px">상담 신청하기</button><p class="fail" hidden tabindex="-1" role="alert">보내지 못했습니다. 잠시 뒤 다시 시도하시거나 전화(서울 1660-3237 · 김해 1660-3213)로 연락 주세요.</p>
       <div class="done-card"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M9 3.5h6v2.5H9zM8.5 12.5l2.3 2.3 4.7-4.8"/></svg></span><h2>신청이 접수되었습니다</h2><p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
         <div style="display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap"><a class="btn btn-ghost" href="qna.html">자주 묻는 질문 보기</a><a class="btn btn-brand" href="index.html">처음으로</a></div></div>
@@ -174,7 +177,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList
 (function(){var f=document.getElementById('pform');if(!f)return;var q=new URLSearchParams(location.search);
 var t=q.get('type');if(t){var r=f.querySelector('input[name=type][value="'+t+'"]');if(r)r.checked=true}
 var n=q.get('nat');if(n){var s=document.getElementById('pnat'),hit=0;for(var o of s.options)if(o.text===n){o.selected=true;hit=1}if(!hit)s.add(new Option(n,n,true,true))}
-var m=q.get('memo');if(q.get('from')==='check')try{m=sessionStorage.getItem('bareun-consult')||m}catch(e){}if(m)document.getElementById('pmsg').value=m;
+var m=q.get('memo'),ck=null;if(q.get('from')==='check')try{ck=JSON.parse(sessionStorage.getItem('bareun-consult'))}catch(e){}if(ck)m=ck.open;if(m)document.getElementById('pmsg').value=m;
+/* 자가진단의 이력·건강 답: 따로 보여 주고, 동의에 체크했을 때만 보냅니다 */
+if(ck&&ck.priv){document.getElementById('privbox').hidden=false;document.getElementById('privtxt').textContent=ck.priv;
+ f.sitePriv=function(){return ['','■ 자가진단에서 고른 이력·건강 답',document.getElementById('privok').checked?ck.priv:'고객이 보내기에 동의하지 않음(상담 때 확인)']}}
 if(q.get('from')==='check')document.getElementById('prefill').style.display='flex';
 if(q.get('demo')==='err'){f.querySelectorAll('.need').forEach(function(x){if(x.dataset.k!=='type'||!f.querySelector('input[name=type]:checked'))x.classList.add('invalid')});f.classList.add('has-err')}
 f.addEventListener('submit',function(e){e.preventDefault();var bad=0;
@@ -185,6 +191,6 @@ f.addEventListener('submit',function(e){e.preventDefault();var bad=0;
  var btn=f.querySelector('.submit'),fl=f.querySelector('.fail'),bt=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';fl.hidden=true;
  siteSend(f,'상담 신청').then(function(){f.classList.add('done');window.scrollTo({top:f.offsetTop-160})}).catch(function(){fl.hidden=false;fl.focus()}).then(function(){btn.disabled=false;btn.textContent=bt})});
 })();
-</script><script>window.SITE={"formEndpoint": "", "googleForm": {"action": "https://docs.google.com/forms/d/e/1FAIpQLSdyB3Rnp9It6_jUUUxWIDnYynUiRZhywwJ1YT7fR0iUOyzzYg/formResponse", "fields": {"name": "entry.80651006", "tel": "entry.858974327", "type": "entry.1571508791", "all": "entry.1922031594"}}};</script><script src="js/form-send.js?v=20261228"></script>
+</script><script>window.SITE={"formEndpoint": "", "googleForm": {"action": "https://docs.google.com/forms/d/e/1FAIpQLSdyB3Rnp9It6_jUUUxWIDnYynUiRZhywwJ1YT7fR0iUOyzzYg/formResponse", "fields": {"name": "entry.80651006", "tel": "entry.858974327", "type": "entry.1571508791", "all": "entry.1922031594"}}};</script><script src="js/form-send.js?v=20261228c"></script>
 </body>
 </html>

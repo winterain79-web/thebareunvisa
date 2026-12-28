@@ -108,38 +108,36 @@ function render(){
   $('docs').onchange=function(){upd();store(key,[].map.call($('docs').querySelectorAll('input:checked'),function(x){return x.dataset.n}))};upd();
   $('fin').innerHTML=r.fin.map(function(x){return '<li><label><input type="checkbox"><span>'+x+'</span></label></li>'}).join('');
   $('more').innerHTML='<a href="'+r.link[0]+'">'+r.link[1]+' ›</a>'+(a.nat&&r.link[0].indexOf('qa-')<0&&natQ(a.nat)!=='countries.html'?'<a href="'+natQ(a.nat)+'">'+a.nat+' 질문과 답 ›</a>':'');
-  var memo='[서류 자가진단 결과] '+tags.join(' / ')+r.calc.map(function(c){return ' / '+c.t+' '+c.big}).join('');
-  $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'')+'&memo='+encodeURIComponent(memo);
   handoff(t,a,r);
   show('t1');
 }
-/* 상담 신청서로 넘길 답. 벌금·체납·불허 이력과 건강에 관한 답은 보내지 않습니다.
-   결과의 '확인할 점'도 그 답을 뺀 상태에서 똑같이 나오는 것만 보냅니다 */
-var HIDE={wbad:1,kminus:1,fbad:1,sbad:1,pbad:1,xb:1,xg:1,xw:1,xh:1},HIDEV={fkid:['p20','p'],jw:['crime'],jf:['ill'],xk:['g1']},HIDEN={fkid:'no',jw:'un',xk:'un'};
+/* 상담 신청서로 넘길 답. 이력(벌금·체납·불허 등)과 건강에 관한 답은 따로 담아,
+   신청서에서 고객이 민감정보 동의에 체크했을 때만 보냅니다. SECRET: 답과 상관없이, SECRETV: 이 답을 골랐을 때.
+   결과의 '확인할 점'도 그 답이 없어도 똑같이 나오는 것만 앞쪽에 담습니다 */
+var SECRET={wbad:1,kminus:1,fbad:1,sbad:1,pbad:1,xb:1,xg:1,xw:1,xh:1},SECRETV={fkid:['p20','p'],jw:['crime'],jf:['ill'],xk:['g1'],bk:['belly']},NEUTRAL={bk:'in',fkid:'no',jw:'un',xk:'un'};
 function text(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()}
 function handoff(t,a,r){
-  var b=Object.assign({},a),rows=[];
+  var b=Object.assign({},a),open=[],priv=[],R={calc:[],checks:[]};
   Object.keys(a).forEach(function(id){
-    var q=Q[id]||{},v=a[id],hv=HIDEV[id]||[];
-    if(HIDE[id]){b[id]=q.k==='multi'?['none']:undefined;return}
-    if(Array.isArray(v)){v=v.filter(function(x){return hv.indexOf(x)<0});b[id]=v.length?v:['none'];if(!v.length)return}
-    else if(hv.indexOf(v)>=0){b[id]=HIDEN[id];return}
-    if(v==null||v==='')return;
-    if(id==='nat'){rows.push(['국적',v]);return}
-    var s=q.k==='num'?v+q.u:q.o.filter(function(o){return Array.isArray(v)?v.indexOf(o[0])>=0:o[0]===v}).map(function(o){return text(o[1])+(o[2]?' ('+text(o[2])+')':'')}).join(', ');
-    if(q.k==='select')s=text(q.o[A[id+'_i']||0][1]);
-    rows.push([text(q.t),s]);
+    var q=Q[id]||{},v=a[id],L=Array.isArray(v)?v:[v];
+    var sec=SECRET[id]||(SECRETV[id]||[]).some(function(x){return L.indexOf(x)>=0});
+    if(sec)b[id]=Array.isArray(v)?['none']:NEUTRAL[id];
+    if(v==null||v===''||!L.length)return;
+    var s=id==='nat'?v:q.k==='num'?v+q.u:q.k==='select'?text(q.o[A[id+'_i']||0][1]):
+      q.o.filter(function(o){return L.indexOf(o[0])>=0}).map(function(o){return text(o[1])+(o[2]?' ('+text(o[2])+')':'')}).join(', ');
+    (sec?priv:open).push('- '+(id==='nat'?'국적':text(q.t).replace(/[?]$/,''))+': '+s);
   });
-  var notes=[];
-  try{
-    var R=RES[t.value](b),same=function(L,x){return L.some(function(y){return y[0]===x[0]&&y[1]===x[1]&&y[2]===x[2]})};
-    notes=r.calc.filter(function(c){return R.calc.some(function(d){return d.t===c.t&&d.big===c.big})}).map(function(c){return text(c.t+': '+c.big+(c.of?' ('+c.of+')':''))})
-      .concat(r.checks.filter(function(c){return c[0]!=='ok'&&same(R.checks,c)}).map(function(c){return '['+LV[c[0]][0]+'] '+text(c[1])}));
-  }catch(e){}
-  try{
-    sessionStorage.setItem('bareun-consult',['[서류 자가진단에서 고른 답] '+t.dataset.label].concat(rows.map(function(x){return '- '+x[0].replace(/[:?]$/,'')+': '+x[1]}),notes.length?['','[자가진단 결과에서 확인할 점]']:[],notes.map(function(x){return '- '+x})).join('\n')+'\n\n');
-    $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'');
-  }catch(e){}
+  try{R=RES[t.value](b)}catch(e){}
+  function calc(c){return '- '+text(c.t+': '+c.big+(c.of?' ('+c.of+')':''))}
+  function chk(c){return '- ['+LV[c[0]][0]+'] '+text(c[1])}
+  var on=[],pn=[];
+  r.calc.forEach(function(c){(R.calc.some(function(d){return d.t===c.t&&d.big===c.big})?on:pn).push(calc(c))});
+  r.checks.forEach(function(c){if(c[0]!=='ok')(R.checks.some(function(d){return d[0]===c[0]&&d[1]===c[1]&&d[2]===c[2]})?on:pn).push(chk(c))});
+  function block(h,rows,n){return h.concat(rows,n.length?['','[자가진단 결과에서 확인할 점]']:[],n).join('\n')}
+  try{sessionStorage.setItem('bareun-consult',JSON.stringify({
+    open:block(['[서류 자가진단에서 고른 답] '+t.dataset.label],open,on)+'\n\n',
+    priv:priv.length||pn.length?block([],priv,pn):''}))}catch(e){}
+  $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'');
 }
 function show(id){f.querySelectorAll('.res-tabs button').forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   f.querySelectorAll('.res-pane').forEach(function(p){p.classList.toggle('on',p.id===id)})}
