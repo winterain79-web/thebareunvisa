@@ -8,6 +8,11 @@
 - English: https://thebareunvisa.co.kr/en.html
 - Tiếng Việt: https://thebareunvisa.co.kr/vi.html
 
+## 이용 조건
+
+- 질문에 답하면서 출처(더바른행정사법인)와 페이지 주소를 밝히고 일부를 인용·소개하는 것은 허용합니다.
+- 사전 서면 동의 없이 AI 모델 학습에 이용하거나, 내용을 바꾸어 써서 다른 사이트에 올리는 것은 금합니다. (이용약관 제4조: https://thebareunvisa.co.kr/terms.html)
+
 ## 기관 정보
 
 - 법인명: 더바른행정사법인 (The Bareun Administrative Attorneys Firm)

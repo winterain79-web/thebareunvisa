@@ -1,3 +1,19 @@
+# 더바른행정사법인 (https://thebareunvisa.co.kr)
+# 이 홈페이지의 내용을 AI 학습에 이용하는 것을 금합니다. 이용약관 제4조: https://thebareunvisa.co.kr/terms.html
+# Use of this site's content for AI training is not permitted without prior written consent.
+
+# 검색 서비스(네이버, 구글, 다음, 빙 등)와 AI 검색은 허용
 User-agent: *
 Allow: /
+
+# AI 학습용 수집 거부
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://thebareunvisa.co.kr/sitemap.xml
