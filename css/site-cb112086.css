@@ -1008,3 +1008,14 @@ main h2{font-family:var(--serif);letter-spacing:-.02em}
 .hd3.open .gnb3{max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
 input:not([type=radio]):not([type=checkbox]),select,textarea{font-size:16px!important}
 }
+
+/* 2026-12-29 크게 확대한 화면의 바로가기 목록에 세로 이동 바 */
+@supports selector(::-webkit-scrollbar){
+.qk-on .soc,.qk-on .dock{scrollbar-width:auto}
+.qk-on .soc::-webkit-scrollbar,.qk-on .dock::-webkit-scrollbar{display:block;width:6px}
+.qk-on .soc::-webkit-scrollbar-thumb,.qk-on .dock::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+}
+@supports not selector(::-webkit-scrollbar){
+.qk-on .soc,.qk-on .dock{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+}
+input:placeholder-shown{text-overflow:ellipsis}

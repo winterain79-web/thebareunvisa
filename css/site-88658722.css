@@ -1349,3 +1349,31 @@ input:not([type=radio]):not([type=checkbox]),select,textarea{font-size:16px!impo
 @media (max-width:600px){.sub-hero .btn{white-space:normal;height:auto;min-height:48px;padding-top:8px;padding-bottom:8px;line-height:1.35}}
 .tasks li{overflow-wrap:anywhere}
 .sub-hero .btn[href^="tel:"]{white-space:nowrap}
+
+/* 2026-12-29 잘린 내용 보기: 옆으로 긴 줄 아래에 가로 이동 바, 말줄임 대신 줄바꿈 */
+.qa-topics,.svc-tabs .wrap,.qa-ans .table-wrap{--sb:var(--gold);--sb-bg:#ebe5d8}
+.sub-hero .qa-topics{--sb-bg:rgba(255,255,255,.2)}
+.qa-topics{padding-bottom:12px}
+@supports selector(::-webkit-scrollbar){
+.qa-topics,.svc-tabs .wrap,.qa-ans .table-wrap{scrollbar-width:auto}
+.qa-topics::-webkit-scrollbar,.svc-tabs .wrap::-webkit-scrollbar,.qa-ans .table-wrap::-webkit-scrollbar{display:block;height:14px}
+.qa-topics::-webkit-scrollbar-track,.svc-tabs .wrap::-webkit-scrollbar-track,.qa-ans .table-wrap::-webkit-scrollbar-track{background:var(--sb-bg);background-clip:padding-box;border:solid transparent;border-width:4px 0;border-radius:7px}
+.qa-topics::-webkit-scrollbar-thumb,.svc-tabs .wrap::-webkit-scrollbar-thumb,.qa-ans .table-wrap::-webkit-scrollbar-thumb{background:var(--sb);background-clip:padding-box;border:solid transparent;border-width:4px 0;border-radius:7px}
+.qa-topics::-webkit-scrollbar-thumb:hover,.svc-tabs .wrap::-webkit-scrollbar-thumb:hover,.qa-ans .table-wrap::-webkit-scrollbar-thumb:hover{border-width:2px 0}
+}
+@supports not selector(::-webkit-scrollbar){
+.qa-topics,.svc-tabs .wrap,.qa-ans .table-wrap{scrollbar-width:thin;scrollbar-color:var(--sb) var(--sb-bg)}
+}
+.post .title,.clist span{white-space:normal;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
+.clist a{height:auto;min-height:48px;padding-top:6px;padding-bottom:6px;line-height:1.35}
+input:placeholder-shown{text-overflow:ellipsis}
+.qa-card .top strong{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+@supports selector(::-webkit-scrollbar){
+.qk-on .soc,.qk-on .dock{scrollbar-width:auto}
+.qk-on .soc::-webkit-scrollbar,.qk-on .dock::-webkit-scrollbar{display:block;width:6px}
+.qk-on .soc::-webkit-scrollbar-thumb,.qk-on .dock::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+}
+@supports not selector(::-webkit-scrollbar){
+.qk-on .soc,.qk-on .dock{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+}
+@media (max-width:360px){.qa-card .top{gap:8px}.qa-card .top strong{font-size:15px}.qa-card img{width:28px;height:21px}}
