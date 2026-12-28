@@ -348,7 +348,7 @@ RES['F-6']=function(a){
   if(a.mar!=='both'){
     if(a.mar==='none'||a.mar==='abroad'){M.push('marForm');if(a.mar==='abroad')M.push('f6marF',{n:'외국인 배우자 여권 원본',w:'배우자',f:'원본',x:'현지에서 먼저 혼인한 경우에도 한국 신고에는 사본이 아닌 원본이 필요합니다.'});else M.push('marSingle',{n:'외국인 배우자 여권 원본',w:'배우자',f:'원본',x:'사본만 받아 주지 않는 곳이 많습니다. 신고할 구청에 미리 확인하세요.'},'trans');}
   }
-  K=['f6inv','f6guar','famB','famM','famR','resid'];if(kid)K.push('childFam');
+  K=['f6inv','f6hist','f6guar','famB','famM','famR','resid'];if(kid)K.push('childFam');
   if(!noInc){K.push('f6tax','f6credit');if(a.fjob==='job')K.push('f6job');if(a.fjob==='biz')K.push('f6biz');if((num(a.fast)||0)>0||a.fjob==='none')K.push('f6asset');var ii=num(a.finc),nn=F6INC[a.fsize]||F6INC[2];if(ii!=null&&ii+(num(a.fast)||0)*.05<nn)K.push('f6famInc');}
   K.push('f6home');if(ap&&!ex)K.push('f6prog');if(p20||a.fkid==='p')K.push('preg');
   if(has(a.fbad,'crime')||has(a.fbad,'inv5'))K.push('f6crimeK');
@@ -367,7 +367,7 @@ RES['F-6']=function(a){
   st.push(['소득·주거 서류 준비','신청 2~3주 전','등본 주소, 집 계약서 주소, 초청장 주소를 같게 맞춥니다.']);
   st.push(a.floc==='long'?['체류자격 변경 신청','체류기간 만료 전','하이코리아에서 예약하고 체류지를 맡은 출입국·외국인청에 냅니다.']:['결혼비자 신청','서류가 모두 모인 날',N.v||'배우자 거주지를 맡은 한국 공관에 냅니다.']);
   if(a.floc!=='long')st.push(['입국 뒤 외국인등록','입국 뒤 90일 안','조기적응프로그램을 먼저 들으면 처음부터 2년을 받을 수 있습니다.']);
-  var fin=['초청장, 결혼배경진술서, 출입국 기록의 만난 날짜가 모두 같다','등본 주소와 집 서류 주소가 같다','국내 서류는 3개월 이내, 건강진단서는 6개월 이내에 발급된 것이다','해외 서류마다 인증과 번역문이 붙어 있다','외국인 배우자 영문 이름이 모든 서류에서 여권과 같다','불허나 이혼 이력을 숨기지 않고 적었다. 거짓으로 적으면 3년 이하 징역이나 3천만 원 이하 벌금을 받을 수 있다'];
+  var fin=['초청장, 교제경위서, 출입국 기록의 만난 날짜가 모두 같다','등본 주소와 집 서류 주소가 같다','국내 서류는 3개월 이내, 건강진단서는 6개월 이내에 발급된 것이다','해외 서류마다 인증과 번역문이 붙어 있다','외국인 배우자 영문 이름이 모든 서류에서 여권과 같다','불허나 이혼 이력을 숨기지 않고 적었다. 거짓으로 적으면 3년 이하 징역이나 3천만 원 이하 벌금을 받을 수 있다'];
   if(N.x)fin.push(a.nat+': '+N.x);
   return {intro:'한국인 배우자와 외국인 배우자가 나누어 준비할 수 있게 정리했습니다.',tags:[],checks:c,calc:calc,steps:st,docs:d,fin:fin,ask:['불허된 적이 있거나 5년 안에 다른 배우자를 초청한 적이 있을 때','소득이 모자라거나 연체가 있을 때','단기비자로 입국했거나 체류기간이 지났을 때','교제 기간이 짧거나 나이 차이가 커서 설명이 더 필요할 때'],after:['입국한 날부터 90일 안에 외국인등록을 합니다.','이사하면 15일 안에 체류지 변경신고를 합니다.','여권을 새로 만들면 15일 안에 신고합니다.','만료 4개월 전부터 연장할 수 있습니다. 부부가 함께 사는 자료를 모아 두세요.'],afterT:'비자를 받은 뒤 할 일',link:[natQ(a.nat),(a.nat||'나라별')+' 혼인신고 질문과 답']};
 };
