@@ -84,15 +84,15 @@
       </fieldset>
       <fieldset><legend><span class="num">3</span>연락받으실 곳 <b>*</b></legend>
         <div class="row2">
-          <div class="field need" data-k="name"><label class="l" for="pname">이름 <b>*</b></label><input id="pname" autocomplete="name"><p class="err">이름을 적어 주세요</p></div>
-          <div class="field need" data-k="tel"><label class="l" for="ptel">연락처 <b>*</b></label><input id="ptel" type="tel" placeholder="010-0000-0000" autocomplete="tel"><p class="err">연락받을 전화번호를 적어 주세요</p></div>
+          <div class="field need" data-k="name"><label class="l" for="pname">이름 <b>*</b></label><input id="pname" data-main="name" autocomplete="name"><p class="err">이름을 적어 주세요</p></div>
+          <div class="field need" data-k="tel"><label class="l" for="ptel">연락처 <b>*</b></label><input id="ptel" data-main="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel"><p class="err">연락받을 전화번호를 적어 주세요</p></div>
         </div>
         <div class="row2" style="margin-top:12px">
-          <div class="field"><label class="l">희망 상담 방법</label><div class="chips"><label><input type="radio" name="way" checked value="전화"><span>전화</span></label><label><input type="radio" name="way" value="카카오톡"><span>카카오톡</span></label><label><input type="radio" name="way" value="방문"><span>방문</span></label></div></div>
+          <div class="field" data-label="희망 상담 방법"><label class="l">희망 상담 방법</label><div class="chips"><label><input type="radio" name="way" checked value="전화"><span>전화</span></label><label><input type="radio" name="way" value="카카오톡"><span>카카오톡</span></label><label><input type="radio" name="way" value="방문"><span>방문</span></label></div></div>
           <div class="field"><label class="l" for="poff">방문 희망 사무소</label><select id="poff"><option>상관없음</option><option>서울지점</option><option>김해본점</option></select></div>
         </div>
       </fieldset>
-      <div class="need" data-k="agree"><p style="font-size:13px;color:var(--muted);margin-bottom:6px">상담 답변을 위해 이름과 연락처를 수집하며, 보관 기간은 상담 종료 후 1년입니다. 삭제를 요청하시면 바로 파기합니다.</p>
+      <div class="need" data-k="agree"><p style="font-size:13px;color:var(--muted);margin-bottom:6px">상담 답변을 위해 이름, 연락처와 신청서에 고르거나 적은 내용을 수집하며, 보관 기간은 상담 종료 후 1년입니다. 삭제를 요청하시면 바로 파기합니다.</p>
       <label class="agree" style="margin-bottom:4px"><input type="checkbox" id="pagree"> 개인정보 수집·이용에 동의합니다 <b style="color:var(--accent)">*</b> <a href="privacy.html" target="_blank">개인정보처리방침</a></label><p class="err" style="margin-bottom:14px">동의해 주셔야 신청할 수 있습니다</p></div>
       <button class="btn btn-accent submit" style="margin-top:12px">상담 신청하기</button><p class="fail" hidden tabindex="-1" role="alert">보내지 못했습니다. 잠시 뒤 다시 시도하시거나 전화(서울 1660-3237 · 김해 1660-3213)로 연락 주세요.</p>
       <div class="done-card"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M9 3.5h6v2.5H9zM8.5 12.5l2.3 2.3 4.7-4.8"/></svg></span><h2>신청이 접수되었습니다</h2><p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p>
@@ -173,8 +173,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList
 <script>
 (function(){var f=document.getElementById('pform');if(!f)return;var q=new URLSearchParams(location.search);
 var t=q.get('type');if(t){var r=f.querySelector('input[name=type][value="'+t+'"]');if(r)r.checked=true}
-var n=q.get('nat');if(n){var s=document.getElementById('pnat'),hit=0;for(var o of s.options)if(o.text===n){o.selected=true;hit=1}if(!hit){s.value='그 밖의 나라';if(!q.get('memo'))document.getElementById('pmsg').value='배우자 국적: '+n+'\n'}}
-var m=q.get('memo');if(m)document.getElementById('pmsg').value=m;
+var n=q.get('nat');if(n){var s=document.getElementById('pnat'),hit=0;for(var o of s.options)if(o.text===n){o.selected=true;hit=1}if(!hit)s.add(new Option(n,n,true,true))}
+var m=q.get('memo');if(q.get('from')==='check')try{m=sessionStorage.getItem('bareun-consult')||m}catch(e){}if(m)document.getElementById('pmsg').value=m;
 if(q.get('from')==='check')document.getElementById('prefill').style.display='flex';
 if(q.get('demo')==='err'){f.querySelectorAll('.need').forEach(function(x){if(x.dataset.k!=='type'||!f.querySelector('input[name=type]:checked'))x.classList.add('invalid')});f.classList.add('has-err')}
 f.addEventListener('submit',function(e){e.preventDefault();var bad=0;
@@ -185,42 +185,6 @@ f.addEventListener('submit',function(e){e.preventDefault();var bad=0;
  var btn=f.querySelector('.submit'),fl=f.querySelector('.fail'),bt=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';fl.hidden=true;
  siteSend(f,'상담 신청').then(function(){f.classList.add('done');window.scrollTo({top:f.offsetTop-160})}).catch(function(){fl.hidden=false;fl.focus()}).then(function(){btn.disabled=false;btn.textContent=bt})});
 })();
-</script><script>window.SITE={"formEndpoint": "", "googleForm": {"action": "https://docs.google.com/forms/d/e/1FAIpQLSdyB3Rnp9It6_jUUUxWIDnYynUiRZhywwJ1YT7fR0iUOyzzYg/formResponse", "fields": {"name": "entry.80651006", "tel": "entry.858974327", "type": "entry.1571508791", "all": "entry.1922031594"}}};</script><script>
-(function(){
-var S=window.SITE||{};
-function label(f,el){if(el.dataset.label)return el.dataset.label;var l=el.id&&f.querySelector('label[for="'+el.id+'"]');if(l)return l.textContent.replace(/\*/g,'').trim();var fs=el.closest('fieldset');if(fs&&fs.querySelector('legend'))return fs.querySelector('legend').textContent.replace(/\*/g,'').replace(/^\d+/,'').trim();return el.name||el.id}
-window.siteSend=function(f,kind){
- var rows=[['구분',kind],['보낸 페이지',location.pathname]];
- f.querySelectorAll('input,select,textarea').forEach(function(el){
-  if(el.type==='password'||el.type==='submit')return;
-  if(el.type==='radio'){if(!el.checked)return;var sp=el.parentNode.querySelector('span');rows.push([label(f,el),sp?sp.textContent.trim():el.value]);return}
-  if(el.type==='checkbox'){rows.push([label(f,el)||'동의',el.checked?'예':'아니오']);return}
-  if(el.value&&el.value!=='선택')rows.push([label(f,el),el.value])});
- var G=S.googleForm;
- if(G&&G.action&&G.fields){
-  // 구글 폼: 이름·연락처·상담 분야는 각 칸에, 나머지 전체는 '상담 내용' 칸에 줄글로 보냅니다.
-  var pick=function(re){for(var i=0;i<rows.length;i++)if(re.test(rows[i][0]))return rows[i][1];return ''};
-  var fd=new FormData(),F=G.fields;
-  if(F.name)fd.append(F.name,pick(/이름/));
-  if(F.tel)fd.append(F.tel,pick(/연락처|전화/));
-  if(F.type)fd.append(F.type,pick(/상담이 필요|상담 분야|분류/)||kind);
-  if(F.all)fd.append(F.all,rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
-  return fetch(G.action,{method:'POST',mode:'no-cors',body:fd});
- }
- if(!S.formEndpoint)return Promise.reject(new Error('접수 주소 없음'));
- var fd2=new FormData();rows.forEach(function(r){fd2.append(r[0],r[1])});
- return fetch(S.formEndpoint,{method:'POST',body:fd2,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status)});
-};
-window.siteRequired=function(f){var bad=null;f.querySelectorAll('[required]').forEach(function(el){var ok=el.type==='checkbox'?el.checked:el.value.trim()!=='';el.setAttribute('aria-invalid',String(!ok));(el.closest('.field')||el.closest('label')||el).classList.toggle('invalid',!ok);if(!ok&&!bad)bad=el});if(bad){bad.focus();return false}return true};
-document.querySelectorAll('form[data-kind]').forEach(function(f){
- var btn=f.querySelector('.submit'),fail=f.querySelector('.fail');
- f.addEventListener('submit',function(e){e.preventDefault();if(!siteRequired(f))return;
-  var t=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';if(fail)fail.hidden=true;
-  siteSend(f,f.dataset.kind).then(function(){f.classList.add('sent');var ok=f.querySelector('.ok');if(ok){ok.setAttribute('tabindex','-1');ok.focus()}})
-  .catch(function(){if(fail){fail.hidden=false;fail.focus()}})
-  .then(function(){btn.disabled=false;btn.textContent=t})});
-});
-})();
-</script>
+</script><script>window.SITE={"formEndpoint": "", "googleForm": {"action": "https://docs.google.com/forms/d/e/1FAIpQLSdyB3Rnp9It6_jUUUxWIDnYynUiRZhywwJ1YT7fR0iUOyzzYg/formResponse", "fields": {"name": "entry.80651006", "tel": "entry.858974327", "type": "entry.1571508791", "all": "entry.1922031594"}}};</script><script src="js/form-send.js?v=20261228"></script>
 </body>
 </html>
