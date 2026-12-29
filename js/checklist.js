@@ -1,6 +1,7 @@
 /* 서류 자가진단: 화면 동작. 질문·판정은 checklist-rules-1.js / -2.js, 서류 설명은 checklist-docs.js */
 (function(){
 var $=function(i){return document.getElementById(i)},f=$('ck'),cur=1,sub=0,A={};
+var EMB=document.documentElement.classList.contains('ck-embed');/* 블로그 안에 끼워 넣은 화면 */
 var NATT={'F-6':'외국인 배우자의 국적은요?',work:'일할 직원의 국적은요?',invest:'투자하시는 분의 국적은요?',adopt:'아이의 국적은요?',birth:'외국인 부모의 국적은요?',divorce:'외국인 배우자의 국적은요?',family:'관련된 외국인의 국적은요?'};
 var N8=[['베트남','vn'],['중국','cn'],['태국','th'],['필리핀','ph'],['우즈베키스탄','uz'],['캄보디아','kh'],['몽골','mn']];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -74,7 +75,8 @@ function go(n,back){
   /* 휴대폰의 뒤로 가기로 앞 질문에 돌아가도록 화면마다 기록을 남깁니다 */
   if(!back)history.pushState({n:n,sub:sub,type:type().value,A:A},'');
   if(n>1){var h=f.querySelector('.ck-step.on h2');h.tabIndex=-1;h.focus({preventScroll:true})}
-  window.scrollTo({top:document.querySelector('.ck-wrap').offsetTop-140,behavior:'smooth'});
+  if(EMB){window.scrollTo(0,0);tell(1)}
+  else window.scrollTo({top:document.querySelector('.ck-wrap').offsetTop-140,behavior:'smooth'});
 }
 
 /* 결과 그리기 */
@@ -141,6 +143,9 @@ function handoff(t,a,r){
     priv:priv.length||pn.length?block([],priv,pn):''}))}catch(e){}
   $('toConsult').href='consult.html?from=check&type='+encodeURIComponent(t.value)+'&nat='+encodeURIComponent(a.nat||'');
 }
+/* 끼워 넣은 블로그에 화면 높이만 알립니다(고른 답은 보내지 않음) */
+function tell(top){if(EMB&&parent!==window)parent.postMessage({bareunCheck:Math.ceil(document.querySelector('.ck-wrap').getBoundingClientRect().height),top:top?1:0},'*')}
+if(EMB){$('toConsult').rel='opener';if(window.ResizeObserver)new ResizeObserver(function(){tell()}).observe(document.querySelector('.ck-wrap'))}
 function show(id){f.querySelectorAll('.res-tabs button').forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   f.querySelectorAll('.res-pane').forEach(function(p){p.classList.toggle('on',p.id===id)})}
 
